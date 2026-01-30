@@ -1,0 +1,2897 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="icon" type="image/png" href="mini logo.png">
+    
+    <title>InView - Immersive 3D Virtual Tours & Digital Real Estate Solutions</title>
+    
+    <!-- Préchargements critiques -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com/ajax/libs">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="InView transforms your real estate into immersive 3D experiences. Virtual tours, construction monitoring, and property valuation in Senegal and worldwide.">
+    <meta name="keywords" content="3D virtual tour, Senegal, Dakar, real estate, diaspora, property development, tourism, construction monitoring, immersive experience">
+    <meta name="author" content="InView">
+    <meta property="og:title" content="InView - Immersive 3D Virtual Tours & Digital Real Estate Solutions">
+    <meta property="og:description" content="Your spaces, your projects, your vision immediately accessible remotely as if you were there.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://inview.sn">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="InView - Immersive 3D Virtual Tours">
+    <meta name="twitter:description" content="Professional virtual tour solutions for real estate in Senegal.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="logo.png">
+    
+    <style>
+        /* ===== VARIABLES & RESET ===== */
+        :root {
+            /* Couleurs principales */
+            --primary: #0066ff;
+            --primary-light: #3399ff;
+            --primary-dark: #0052cc;
+            --primary-glow: rgba(0, 102, 255, 0.4);
+            --secondary: #6c63ff;
+            --secondary-light: #8a84ff;
+            
+            /* Thème clair */
+            --bg-color: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-tertiary: #f1f5f9;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-tertiary: #94a3b8;
+            
+            /* Surfaces */
+            --surface-1: #ffffff;
+            --surface-2: #f8fafc;
+            --surface-3: #f1f5f9;
+            --surface-glass: rgba(255, 255, 255, 0.92);
+            --surface-card: rgba(255, 255, 255, 0.95);
+            
+            /* Bordures & Ombres */
+            --border-light: rgba(0, 0, 0, 0.08);
+            --border-medium: rgba(0, 0, 0, 0.12);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.12);
+            --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.16);
+            --shadow-glow: 0 0 40px rgba(0, 102, 255, 0.2);
+            
+            /* Animation */
+            --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            
+            /* Typographie */
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-heading: 'Space Grotesk', 'Inter', sans-serif;
+            
+            /* Espacements */
+            --container-padding: clamp(1.5rem, 5vw, 5rem);
+            --section-spacing: clamp(4rem, 8vw, 10rem);
+            --nav-height: 80px;
+        }
+
+        /* Thème sombre */
+        [data-theme="dark"] {
+            --bg-color: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-tertiary: #94a3b8;
+            
+            --surface-1: #1e293b;
+            --surface-2: #334155;
+            --surface-3: #475569;
+            --surface-glass: rgba(30, 41, 59, 0.92);
+            --surface-card: rgba(30, 41, 59, 0.95);
+            
+            --border-light: rgba(255, 255, 255, 0.08);
+            --border-medium: rgba(255, 255, 255, 0.12);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.25);
+            --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.3);
+            --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.35);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: calc(var(--nav-height) + 20px);
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color var(--transition-slow), color var(--transition-slow);
+            font-weight: 400;
+        }
+
+        /* ===== TYPOGRAPHY ===== */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            margin-bottom: 1rem;
+        }
+
+        h3 {
+            font-size: clamp(1.5rem, 3vw, 2.25rem);
+            margin-bottom: 0.75rem;
+        }
+
+        h4 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+
+        .lead {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            color: var(--text-secondary);
+            line-height: 1.7;
+            max-width: 700px;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--nav-height);
+            background: var(--surface-glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-light);
+            z-index: 1000;
+            padding: 0 var(--container-padding);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all var(--transition-normal);
+        }
+
+        .navbar.scrolled {
+            height: 70px;
+            box-shadow: var(--shadow-md);
+            background: var(--surface-glass);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-primary);
+            height: 100%;
+        }
+
+        .logo-img {
+            height: 48px;
+            width: auto;
+            transition: all var(--transition-normal);
+            object-fit: contain;
+        }
+
+        .navbar.scrolled .logo-img {
+            height: 40px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all var(--transition-fast);
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: all var(--transition-normal);
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--text-primary);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 80%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .language-switcher {
+            position: relative;
+        }
+
+        .language-toggle {
+            background: var(--surface-2);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .language-toggle:hover {
+            background: var(--surface-3);
+            border-color: var(--border-medium);
+        }
+
+        .language-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 0.5rem;
+            background: var(--surface-2);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 0.5rem;
+            min-width: 150px;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all var(--transition-normal);
+        }
+
+        .language-dropdown.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .language-option {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all var(--transition-fast);
+        }
+
+        .language-option:hover,
+        .language-option.active {
+            background: var(--surface-3);
+            color: var(--text-primary);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: all var(--transition-fast);
+        }
+
+        .mobile-menu-btn:hover {
+            background: var(--surface-2);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            padding: calc(var(--nav-height) + 4rem) var(--container-padding) 4rem;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-color) 50%, var(--bg-tertiary) 100%);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .hero-subtitle {
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        /* Éléments d'arrière-plan animés */
+        .hero-bg-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .bg-element {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            opacity: 0.1;
+            filter: blur(40px);
+            animation: float 20s infinite linear;
+        }
+
+        .bg-element-1 {
+            width: 400px;
+            height: 400px;
+            top: -100px;
+            right: -100px;
+            animation-delay: 0s;
+        }
+
+        .bg-element-2 {
+            width: 300px;
+            height: 300px;
+            bottom: -50px;
+            left: -50px;
+            animation-delay: -5s;
+            animation-duration: 25s;
+        }
+
+        .bg-element-3 {
+            width: 200px;
+            height: 200px;
+            top: 50%;
+            right: 20%;
+            animation-delay: -10s;
+            animation-duration: 30s;
+        }
+
+        /* ===== BOUTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all var(--transition-bounce);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s ease;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: var(--shadow-glow), 0 10px 30px rgba(0, 102, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border-color: var(--border-medium);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--surface-2);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .btn-icon {
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            border-radius: 50%;
+        }
+
+        /* ===== SECTIONS ===== */
+        .section {
+            padding: var(--section-spacing) var(--container-padding);
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-title {
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        /* ===== CARTES ===== */
+        .card {
+            background: var(--surface-card);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all var(--transition-bounce);
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform var(--transition-normal);
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary-light);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .card-title {
+            margin-bottom: 1rem;
+        }
+
+        .card-text {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .card-features {
+            list-style: none;
+            margin-top: auto;
+        }
+
+        .card-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem 0;
+            color: var(--text-secondary);
+        }
+
+        .card-feature i {
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        /* ===== GRID SYSTEM ===== */
+        .grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .grid-4 {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        /* ===== SOLUTIONS SECTION ===== */
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        /* ===== FEATURES SECTION ===== */
+        .features-section {
+            background: var(--bg-secondary);
+            border-radius: 40px;
+            margin: 0 var(--container-padding);
+            padding: 4rem;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 2rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            box-shadow: var(--shadow-glow);
+            transition: all var(--transition-bounce);
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: rotate(15deg) scale(1.1);
+        }
+
+        /* ===== DEMONSTRATION ===== */
+        .demo-slider {
+            position: relative;
+            overflow: hidden;
+            border-radius: 24px;
+            background: var(--surface-2);
+            padding: 3rem;
+        }
+
+        .demo-slides {
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            padding-bottom: 1rem;
+        }
+
+        .demo-slides::-webkit-scrollbar {
+            display: none;
+        }
+
+        .demo-slide {
+            flex: 0 0 auto;
+            width: 300px;
+            scroll-snap-align: start;
+        }
+
+        .demo-slide-image {
+            width: 100%;
+            height: 200px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .demo-slide-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.3));
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials-section {
+            background: var(--bg-tertiary);
+            border-radius: 40px;
+            margin: 0 var(--container-padding);
+            padding: 4rem;
+        }
+
+        .testimonial-card {
+            padding: 2.5rem;
+            position: relative;
+        }
+
+        .testimonial-quote {
+            font-size: 3rem;
+            color: var(--primary);
+            opacity: 0.2;
+            position: absolute;
+            top: 1rem;
+            left: 2rem;
+        }
+
+        .testimonial-content {
+            font-style: italic;
+            margin-bottom: 2rem;
+            color: var(--text-secondary);
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        /* ===== PROCESS ===== */
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            gap: 2rem;
+            margin-top: 4rem;
+            position: relative;
+        }
+
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 50px;
+            right: 50px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            z-index: 1;
+        }
+
+        .process-step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: white;
+            font-weight: 700;
+            font-size: 1.25rem;
+            box-shadow: var(--shadow-glow);
+            position: relative;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border-radius: 40px;
+            margin: 0 var(--container-padding);
+            padding: 4rem;
+        }
+
+        .contact-section .section-title,
+        .contact-section .section-subtitle {
+            color: white;
+        }
+
+        .contact-section .section-title::after {
+            background: white;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            transition: all var(--transition-normal);
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateX(10px);
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: white;
+            width: 40px;
+            flex-shrink: 0;
+        }
+
+        .contact-form {
+            background: var(--surface-card);
+            padding: 2.5rem;
+            border-radius: 20px;
+            color: var(--text-primary);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            background: var(--surface-2);
+            border: 2px solid var(--border-light);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all var(--transition-fast);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--surface-1);
+            box-shadow: 0 0 0 3px var(--primary-glow);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--bg-tertiary);
+            padding: 4rem var(--container-padding) 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-link {
+            display: inline-block;
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 0.5rem 0;
+            transition: all var(--transition-fast);
+        }
+
+        .footer-link:hover {
+            color: var(--primary);
+            padding-left: 0.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--surface-2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all var(--transition-bounce);
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-light);
+            text-align: center;
+            color: var(--text-tertiary);
+            font-size: 0.9rem;
+        }
+
+        /* ===== COMPONENTS ===== */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            z-index: 1001;
+            transition: width 0.1s ease;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px) scale(0.8);
+            transition: all var(--transition-bounce);
+            z-index: 999;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .back-to-top:hover {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-glow), 0 10px 30px rgba(0, 102, 255, 0.3);
+        }
+
+        /* Loading Screen */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .loading.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 3px solid var(--border-light);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 1.5rem;
+        }
+
+        .loading-logo {
+            height: 60px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        /* Cookie Consent */
+        .cookie-consent {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100%);
+            background: var(--surface-card);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            padding: 1.5rem 2rem;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: var(--shadow-xl);
+            z-index: 10000;
+            opacity: 0;
+            transition: all var(--transition-bounce);
+        }
+
+        .cookie-consent.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .cookie-content {
+            text-align: center;
+        }
+
+        .cookie-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .link {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all var(--transition-fast);
+        }
+
+        .link:hover {
+            text-decoration: underline;
+        }
+
+        .notification {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            background: var(--surface-card);
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-lg);
+            transform: translateX(100%);
+            opacity: 0;
+            transition: all var(--transition-bounce);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .notification.success {
+            border-left: 4px solid #10b981;
+        }
+
+        .notification.error {
+            border-left: 4px solid #ef4444;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(20px, -20px) rotate(5deg);
+            }
+            50% {
+                transform: translate(-15px, 15px) rotate(-5deg);
+            }
+            75% {
+                transform: translate(10px, -10px) rotate(3deg);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: var(--shadow-glow);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: var(--shadow-glow), 0 0 40px rgba(0, 102, 255, 0.4);
+            }
+        }
+
+        @keyframes morph {
+            0%, 100% {
+                border-radius: 20px;
+            }
+            50% {
+                border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            }
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Classes d'animation */
+        .animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .animate.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+        .delay-4 { transition-delay: 0.4s; }
+        .delay-5 { transition-delay: 0.5s; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1200px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .process-steps {
+                flex-wrap: wrap;
+            }
+
+            .process-steps::before {
+                display: none;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .nav-links,
+            .nav-actions {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-content {
+                text-align: center;
+                max-width: 100%;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .features-section,
+            .testimonials-section,
+            .contact-section {
+                margin: 0 1rem;
+                padding: 3rem 2rem;
+                border-radius: 30px;
+            }
+
+            .grid-3 {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --container-padding: 1.5rem;
+                --section-spacing: 3rem;
+            }
+
+            .hero {
+                padding-top: calc(var(--nav-height) + 2rem);
+                min-height: auto;
+            }
+
+            .section {
+                padding: 3rem 1.5rem;
+            }
+
+            .btn {
+                padding: 0.875rem 1.5rem;
+                font-size: 0.95rem;
+            }
+
+            .card {
+                padding: 2rem;
+            }
+
+            .footer {
+                padding: 3rem 1.5rem 1.5rem;
+            }
+
+            .cookie-consent {
+                bottom: 20px;
+                padding: 1.25rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .solutions-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                gap: 2rem;
+            }
+
+            .contact-form {
+                padding: 1.5rem;
+            }
+
+            .logo-img {
+                height: 40px;
+            }
+
+            .navbar.scrolled .logo-img {
+                height: 32px;
+            }
+        }
+
+        /* ===== DARK MODE TOGGLE ===== */
+        .theme-toggle {
+            background: var(--surface-2);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            width: 60px;
+            height: 32px;
+            padding: 3px;
+            cursor: pointer;
+            position: relative;
+            transition: all var(--transition-fast);
+        }
+
+        .theme-toggle:hover {
+            background: var(--surface-3);
+        }
+
+        .theme-toggle::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            transition: all var(--transition-bounce);
+            left: 3px;
+        }
+
+        [data-theme="dark"] .theme-toggle::before {
+            left: calc(100% - 27px);
+        }
+
+        /* ===== ACCESSIBILITY ===== */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        /* ===== CUSTOM SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--surface-2);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, var(--primary-dark), var(--secondary-light));
+        }
+
+        /* ===== FORM STYLES ===== */
+        .checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .checkbox input[type="checkbox"] {
+            margin-top: 0.25rem;
+        }
+
+        .checkbox label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+
+        .error-message {
+            color: #ef4444;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: block;
+            min-height: 1.25rem;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-8 {
+            margin-top: 2rem;
+        }
+
+        .mb-4 {
+            margin-bottom: 1rem;
+        }
+
+        .w-100 {
+            width: 100%;
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        .btn-lg {
+            padding: 1.25rem 2.5rem;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading" id="loading">
+        <div class="loading-spinner"></div>
+        <img src="logo.png" alt="InView Logo" class="loading-logo">
+    </div>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+        <a href="#hero" class="logo-container">
+            <img id="theme-logo" src="Logo Inview noir.png" alt="InView - Immersive 3D Virtual Tours" class="logo-img">
+        </a>
+
+        <div class="nav-links" id="navLinks">
+            <a href="#hero" class="nav-link active" data-i18n="nav.home">Accueil</a>
+            <a href="#solutions" class="nav-link" data-i18n="nav.solutions">Solutions</a>
+            <a href="#features" class="nav-link" data-i18n="nav.features">Fonctionnalités</a>
+            <a href="#demo" class="nav-link" data-i18n="nav.demo">Démonstration</a>
+            <a href="#testimonials" class="nav-link" data-i18n="nav.testimonials">Témoignages</a>
+            <a href="#process" class="nav-link" data-i18n="nav.process">Processus</a>
+            <a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a>
+        </div>
+
+        <div class="nav-actions">
+            <div class="language-switcher">
+                <button class="language-toggle" id="languageToggle" aria-haspopup="true" aria-expanded="false">
+                    <i class="fas fa-globe"></i>
+                    <span data-i18n="lang.fr">FR</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="language-dropdown" id="languageDropdown">
+                    <a href="#" class="language-option active" data-lang="fr">
+                        <i class="fas fa-language"></i>
+                        <span data-i18n="lang.fr_full">Français</span>
+                    </a>
+                    <a href="#" class="language-option" data-lang="en">
+                        <i class="fas fa-language"></i>
+                        <span data-i18n="lang.en_full">English</span>
+                    </a>
+                </div>
+            </div>
+
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                <span class="sr-only">Toggle dark mode</span>
+            </button>
+
+            <a href="#contact" class="btn btn-primary" data-i18n="nav.cta">Rendez-vous</a>
+        </div>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <h1 class="hero-title" data-i18n="hero.title">
+                Vos espaces, vos projets, votre vision <span class="text-gradient">immédiatement accessibles</span> à distance comme si vous y étiez
+            </h1>
+            <p class="hero-subtitle lead" data-i18n="hero.subtitle">
+                InView transforme vos biens immobiliers en expériences 3D immersives grâce à nos visites virtuelles sur-mesure. 
+                Suivez vos chantiers, vendez vos projets ou valorisez vos sites touristiques comme jamais auparavant.
+            </p>
+            <div class="hero-buttons">
+                <a href="#solutions" class="btn btn-primary" data-i18n="hero.cta1">
+                    Découvrir nos solutions <i class="fas fa-arrow-down"></i>
+                </a>
+                <a href="#demo" class="btn btn-secondary" data-i18n="hero.cta2">
+                    Voir la démonstration <i class="fas fa-play-circle"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-bg-elements">
+            <div class="bg-element bg-element-1"></div>
+            <div class="bg-element bg-element-2"></div>
+            <div class="bg-element bg-element-3"></div>
+        </div>
+    </section>
+
+    <!-- Solutions Section -->
+    <section class="section" id="solutions">
+        <div class="section-header">
+            <h2 class="section-title" data-i18n="solutions.title">Solutions adaptées à vos besoins</h2>
+            <p class="section-subtitle" data-i18n="solutions.subtitle">
+                Notre solution s'adapte aux besoins spécifiques de chaque profil, offrant des fonctionnalités sur mesure.
+            </p>
+        </div>
+
+        <div class="solutions-grid">
+            <!-- Solution 1 -->
+            <div class="card animate delay-1">
+                <div class="card-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+                <h3 class="card-title" data-i18n="solutions.1.title">Pour les particuliers (diaspora)</h3>
+                <p class="card-text" data-i18n="solutions.1.subtitle">
+                    Suivez votre chantier comme si vous y étiez
+                </p>
+                <p class="card-text" data-i18n="solutions.1.description">
+                    Grâce à notre Visite Virtuelle Sur-Mesure, vivez chaque étape de votre projet à distance, où que vous soyez dans le monde.
+                </p>
+                <ul class="card-features">
+                    <li class="card-feature"><i class="fas fa-check-circle"></i> <span data-i18n="solutions.1.feature1">Visites virtuelles 3D</span></li>
+                    <li class="card-feature"><i class="fas fa-check-circle"></i> <span data-i18n="solutions.1.feature2">Rapports photographiques</span></li>
+                    <li class="card-feature"><i class="fas fa-check-circle"></i> <span data-i18n="solutions.1.feature3">Suivi des étapes clés</span></li>
+                    <li class="card-feature"><i class="fas fa-check-circle"></i> <span data-i18n="solutions.1.feature4">Idéal pour diaspora</span></li>
+                </ul>
+            </div>
+
+            <!-- Solution 2 -->
+            <div class="card animate delay-2">
+                <div class="card-icon">
+                    <i class="fas fa-building"></i>
+                </div>
+                <h3 class="card-title" data-i18n="solutions.2.title">Pour les promoteurs</h3>
+                <p class="card-text" data-i18n="solutions.2.subtitle">
+                    Vendez, louez, séduisez… avant même la première visite
+                </p>
+                <p class="card-text" data-i18n="solutions.2.description">
+                    Offrez à vos acheteurs une expérience immersive qui déclenche le coup de cœur à distance.
+                </p>
+                <ul class="card-features">
+                    <li class="card-feature"><i class="fas fa-check-circle"></i> <span data-i18n="solutions.2.feature1">Visites précommercialisations</span></li>
+                    <li class="card-feature"><i class="fas fa-check-circle"></i> <span data-i18n="solutions.2.feature2">Suivi d'avancement</span></li>
+                    <li class="card-feature"><i class="fas fa-check-circle"></i> <span data-i18n="solutions.2.feature3">Documentation visuelle</span></li>
+                    <li class="card-feature"><i class="fas fa-check-circle"></i> <span data-i18n="solutions.2.feature4">Pour promoteurs</span></li>
+                </ul>
+            </div>
+
+            <!-- Solution 3 -->
+            <div class="card animate delay-3">
+                <div class="card-icon">
+                    <i class="fas fa-umbrella-beach"></i>
+                </div>
+                <h3 class="card-title" data-i18n="solutions.3.title">Pour les hôtels / sites touristiques</h3>
+                <p class="card-text" data-i18n="solutions.3.subtitle">
+                    Une immersion authentique pour révéler le potentiel de vos espaces
+                </p>
+                <p class="card-text" data-i18n="solutions.3.description">
+                    Offrez à vos clients une expérience immersive qui éveille leurs émotions et crée un lien fort.
+                </p>
+                <ul class="card-features">
+                    <li class="card-feature"><i class="fas fa-check-circle"></i> <span data-i18n="solutions.3.feature1">Visites haute qualité</span></li>
+                    <li class="card-feature"><i class="fas fa-check-circle"></i> <span data-i18n="solutions.3.feature2">Intégration web</span></li>
+                    <li class="card-feature"><i class="fas fa-check-circle"></i> <span data-i18n="solutions.3.feature3">Vues drone</span></li>
+                    <li class="card-feature"><i class="fas fa-check-circle"></i> <span data-i18n="solutions.3.feature4">Démonstration visuelle</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section features-section" id="features">
+        <div class="section-header">
+            <h2 class="section-title" data-i18n="features.title">Pourquoi choisir InView ?</h2>
+            <p class="section-subtitle" data-i18n="features.subtitle">
+                Découvrez les avantages de notre technologie de visite virtuelle immersive
+            </p>
+        </div>
+
+        <div class="grid grid-3">
+            <!-- Feature 1 -->
+            <div class="feature-card animate delay-1">
+                <div class="feature-icon">
+                    <i class="fas fa-vr-cardboard"></i>
+                </div>
+                <h4 data-i18n="features.1.title">Immersion Totale</h4>
+                <p data-i18n="features.1.description">
+                    Vivez une expérience 3D immersive à 360° qui transporte vos clients directement dans l'espace.
+                </p>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="feature-card animate delay-2">
+                <div class="feature-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h4 data-i18n="features.2.title">Gain de Temps</h4>
+                <p data-i18n="features.2.description">
+                    Réduisez les déplacements inutiles et prenez des décisions plus rapidement.
+                </p>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="feature-card animate delay-3">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h4 data-i18n="features.3.title">Conversion Augmentée</h4>
+                <p data-i18n="features.3.description">
+                    Augmentez vos taux de conversion grâce à des présentations immersives.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demonstration Section -->
+    <section class="section" id="demo">
+        <div class="section-header">
+            <h2 class="section-title" data-i18n="demo.title">Démonstration visuelle</h2>
+            <p class="section-subtitle" data-i18n="demo.subtitle">
+                Découvrez la puissance de notre technologie à travers ces exemples concrets.
+            </p>
+        </div>
+
+        <div class="demo-slider">
+            <div class="demo-slides">
+                <!-- Demo 1 -->
+                <div class="demo-slide animate delay-1">
+                    <div class="demo-slide-image"></div>
+                    <h4 data-i18n="demo.1.title">Construction time-lapse</h4>
+                    <p data-i18n="demo.1.description">
+                        Visualisez l'évolution de votre chantier avec des séquences accélérées.
+                    </p>
+                </div>
+
+                <!-- Demo 2 -->
+                <div class="demo-slide animate delay-2">
+                    <div class="demo-slide-image"></div>
+                    <h4 data-i18n="demo.2.title">Visites virtuelles immersives</h4>
+                    <p data-i18n="demo.2.description">
+                        Explorez chaque recoin d'un bâtiment comme si vous y étiez.
+                    </p>
+                </div>
+
+                <!-- Demo 3 -->
+                <div class="demo-slide animate delay-3">
+                    <div class="demo-slide-image"></div>
+                    <h4 data-i18n="demo.3.title">Vues drone panoramiques</h4>
+                    <p data-i18n="demo.3.description">
+                        Découvrez vos espaces sous tous les angles avec des prises de vue aériennes.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section testimonials-section" id="testimonials">
+        <div class="section-header">
+            <h2 class="section-title" data-i18n="testimonials.title">Ils nous font confiance</h2>
+            <p class="section-subtitle" data-i18n="testimonials.subtitle">
+                Découvrez ce que nos clients disent de notre service.
+            </p>
+        </div>
+
+        <div class="grid grid-3">
+            <!-- Testimonial 1 -->
+            <div class="testimonial-card animate delay-1">
+                <div class="testimonial-quote">"</div>
+                <p class="testimonial-content" data-i18n="testimonials.1.content">
+                    Grâce à InView, j'ai pu suivre l'avancement de ma maison depuis l'étranger. Une révolution pour la diaspora !
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">AM</div>
+                    <div>
+                        <h5 data-i18n="testimonials.1.name">Amadou Mbaye</h5>
+                        <p data-i18n="testimonials.1.role">Particulier (Diaspora)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonial 2 -->
+            <div class="testimonial-card animate delay-2">
+                <div class="testimonial-quote">"</div>
+                <p class="testimonial-content" data-i18n="testimonials.2.content">
+                    Les visites virtuelles ont augmenté nos ventes de 40%. Nos clients prennent des décisions plus rapidement.
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">SD</div>
+                    <div>
+                        <h5 data-i18n="testimonials.2.name">Sophie Diallo</h5>
+                        <p data-i18n="testimonials.2.role">Promoteur Immobilier</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonial 3 -->
+            <div class="testimonial-card animate delay-3">
+                <div class="testimonial-quote">"</div>
+                <p class="testimonial-content" data-i18n="testimonials.3.content">
+                    Nos réservations ont augmenté grâce aux visites virtuelles. Les clients savent exactement ce qu'ils réservent.
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">KN</div>
+                    <div>
+                        <h5 data-i18n="testimonials.3.name">Karim Ndiaye</h5>
+                        <p data-i18n="testimonials.3.role">Gérant d'Hôtel</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="section" id="process">
+        <div class="section-header">
+            <h2 class="section-title" data-i18n="process.title">Comment ça marche ?</h2>
+            <p class="section-subtitle" data-i18n="process.subtitle">
+                Un processus simple et efficace pour digitaliser votre bien immobilier
+            </p>
+        </div>
+
+        <div class="process-steps">
+            <!-- Step 1 -->
+            <div class="process-step animate delay-1">
+                <div class="step-number">1</div>
+                <h4 data-i18n="process.1.title">Capture d'Images</h4>
+                <p data-i18n="process.1.description">
+                    Captation visuelle haute précision avec équipements professionnels.
+                </p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="process-step animate delay-2">
+                <div class="step-number">2</div>
+                <h4 data-i18n="process.2.title">Traitement des Données</h4>
+                <p data-i18n="process.2.description">
+                    Post-production des visuels, optimisation technique.
+                </p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="process-step animate delay-3">
+                <div class="step-number">3</div>
+                <h4 data-i18n="process.3.title">Conception Interactive</h4>
+                <p data-i18n="process.3.description">
+                    Design interactif personnalisé avec interface intuitive.
+                </p>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="process-step animate delay-4">
+                <div class="step-number">4</div>
+                <h4 data-i18n="process.4.title">Déploiement</h4>
+                <p data-i18n="process.4.description">
+                    Diffusion multi-supports, mise en ligne multiplateforme.
+                </p>
+            </div>
+        </div>
+
+        <div class="text-center mt-8 animate delay-5">
+            <a href="#contact" class="btn btn-primary btn-lg" data-i18n="process.cta">
+                Réserver une démonstration <i class="fas fa-calendar-alt"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+        <div class="section-header">
+            <h2 class="section-title" data-i18n="contact.title">Prêt à transformer votre bien immobilier ?</h2>
+            <p class="section-subtitle" data-i18n="contact.subtitle">
+                Réservez dès maintenant et découvrez comment InView peut vous aider dans votre projet.
+            </p>
+        </div>
+
+        <div class="contact-grid">
+            <!-- Contact Info -->
+            <div class="contact-info animate delay-1">
+                <h3 data-i18n="contact.info.title">Contactez-nous</h3>
+
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div>
+                        <h4 data-i18n="contact.info.email">Email</h4>
+                        <p>contact@inview.sn</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div>
+                        <h4 data-i18n="contact.info.phone">Téléphone</h4>
+                        <p>+221 77 853 35 61</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div>
+                        <h4 data-i18n="contact.info.location">Localisation</h4>
+                        <p data-i18n="contact.info.address">Dakar, Sénégal</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div>
+                        <h4 data-i18n="contact.info.hours">Heures d'ouverture</h4>
+                        <p data-i18n="contact.info.hours_detail">Lun - Ven: 9h - 18h</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="contact-form animate delay-2">
+                <h3 data-i18n="contact.form.title">Demande d'information</h3>
+                <form id="contactForm" novalidate>
+                    <div class="form-group">
+                        <label for="name" class="form-label" data-i18n="contact.form.name">Nom complet *</label>
+                        <input type="text" id="name" class="form-control" required>
+                        <div class="error-message" id="nameError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" class="form-label" data-i18n="contact.form.email">Adresse email *</label>
+                        <input type="email" id="email" class="form-control" required>
+                        <div class="error-message" id="emailError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone" class="form-label" data-i18n="contact.form.phone">Téléphone</label>
+                        <input type="tel" id="phone" class="form-control">
+                        <div class="error-message" id="phoneError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="service" class="form-label" data-i18n="contact.form.service">Service intéressé *</label>
+                        <select id="service" class="form-control" required>
+                            <option value="" data-i18n="contact.form.service_select">Sélectionnez un service</option>
+                            <option value="particulier" data-i18n="contact.form.service1">Particulier / Diaspora</option>
+                            <option value="promoteur" data-i18n="contact.form.service2">Promoteur immobilier</option>
+                            <option value="hotel" data-i18n="contact.form.service3">Hôtel / Site touristique</option>
+                            <option value="autre" data-i18n="contact.form.service4">Autre</option>
+                        </select>
+                        <div class="error-message" id="serviceError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message" class="form-label" data-i18n="contact.form.message">Message</label>
+                        <textarea id="message" class="form-control" rows="4"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="checkbox">
+                            <input type="checkbox" id="privacy" required>
+                            <label for="privacy" data-i18n="contact.form.privacy">
+                                J'accepte la politique de confidentialité *
+                            </label>
+                            <div class="error-message" id="privacyError"></div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100" data-i18n="contact.form.submit">
+                        Envoyer la demande <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer-content">
+            <!-- Company Info -->
+            <div class="footer-column">
+                <div class="mb-4">
+                    <img src="logo.png" alt="InView Logo" class="logo-img" style="height: 50px;">
+                </div>
+                <p data-i18n="footer.description">
+                    Vos espaces, vos projets, votre vision immédiatement accessibles à distance comme si vous y étiez.
+                </p>
+                <div class="social-links">
+                    <a href="#" class="social-link" aria-label="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-link" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="social-link" aria-label="YouTube">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-column">
+                <h3 data-i18n="footer.links.title">Liens rapides</h3>
+                <ul class="footer-links">
+                    <li><a href="#hero" class="footer-link" data-i18n="nav.home">Accueil</a></li>
+                    <li><a href="#solutions" class="footer-link" data-i18n="nav.solutions">Solutions</a></li>
+                    <li><a href="#features" class="footer-link" data-i18n="nav.features">Fonctionnalités</a></li>
+                    <li><a href="#demo" class="footer-link" data-i18n="nav.demo">Démonstration</a></li>
+                    <li><a href="#contact" class="footer-link" data-i18n="nav.contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Solutions -->
+            <div class="footer-column">
+                <h3 data-i18n="footer.solutions.title">Nos Solutions</h3>
+                <ul class="footer-links">
+                    <li><a href="#solutions" class="footer-link" data-i18n="solutions.1.title">Pour les particuliers (diaspora)</a></li>
+                    <li><a href="#solutions" class="footer-link" data-i18n="solutions.2.title">Pour les promoteurs</a></li>
+                    <li><a href="#solutions" class="footer-link" data-i18n="solutions.3.title">Pour les hôtels / sites touristiques</a></li>
+                </ul>
+            </div>
+
+            <!-- Legal -->
+            <div class="footer-column">
+                <h3 data-i18n="footer.legal.title">Légal</h3>
+                <ul class="footer-links">
+                    <li><a href="#" class="footer-link" data-i18n="footer.legal.privacy">Politique de confidentialité</a></li>
+                    <li><a href="#" class="footer-link" data-i18n="footer.legal.terms">Conditions générales</a></li>
+                    <li><a href="#" class="footer-link" data-i18n="footer.legal.cookies">Politique des cookies</a></li>
+                    <li><a href="#" class="footer-link" data-i18n="footer.legal.legal">Mentions légales</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; <span id="currentYear">2025</span> InView. <span data-i18n="footer.copyright">Tous droits réservés.</span></p>
+        </div>
+    </footer>
+
+    <!-- Cookie Consent -->
+    <div class="cookie-consent" id="cookieConsent">
+        <div class="cookie-content">
+            <p data-i18n="cookie.message">
+                Nous utilisons des cookies pour améliorer votre expérience. En continuant, vous acceptez notre utilisation des cookies.
+            </p>
+            <div class="cookie-actions">
+                <button class="btn btn-primary btn-sm" id="acceptCookies" data-i18n="cookie.accept">Accepter</button>
+                <button class="btn btn-secondary btn-sm" id="declineCookies" data-i18n="cookie.decline">Refuser</button>
+                <a href="#" class="link" data-i18n="cookie.learn">En savoir plus</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+
+    <script>
+        // ===== CONFIGURATION =====
+        const CONFIG = {
+            apiEndpoint: 'https://api.inview.sn/contact',
+            analyticsId: 'GA_MEASUREMENT_ID',
+            defaultLanguage: 'fr',
+            cookieConsentKey: 'inview_cookies_accepted',
+            themeKey: 'inview_theme',
+            languageKey: 'inview_language'
+        };
+
+        // ===== TRANSLATIONS =====
+        const TRANSLATIONS = {
+            fr: {
+                // Navigation
+                'nav.home': 'Accueil',
+                'nav.solutions': 'Solutions',
+                'nav.features': 'Fonctionnalités',
+                'nav.demo': 'Démonstration',
+                'nav.testimonials': 'Témoignages',
+                'nav.process': 'Processus',
+                'nav.contact': 'Contact',
+                'nav.cta': 'Rendez-vous',
+                'lang.fr': 'FR',
+                'lang.en': 'EN',
+                'lang.fr_full': 'Français',
+                'lang.en_full': 'English',
+                
+                // Hero
+                'hero.title': 'Vos espaces, vos projets, votre vision <span class="text-gradient">immédiatement accessibles</span> à distance comme si vous y étiez',
+                'hero.subtitle': 'InView transforme vos biens immobiliers en expériences 3D immersives grâce à nos visites virtuelles sur-mesure. Suivez vos chantiers, vendez vos projets ou valorisez vos sites touristiques comme jamais auparavant.',
+                'hero.cta1': 'Découvrir nos solutions',
+                'hero.cta2': 'Voir la démonstration',
+                
+                // Solutions
+                'solutions.title': 'Solutions adaptées à vos besoins',
+                'solutions.subtitle': 'Notre solution s\'adapte aux besoins spécifiques de chaque profil, offrant des fonctionnalités sur mesure.',
+                
+                'solutions.1.title': 'Pour les particuliers (diaspora)',
+                'solutions.1.subtitle': 'Suivez votre chantier comme si vous y étiez',
+                'solutions.1.description': 'Grâce à notre Visite Virtuelle Sur-Mesure, vivez chaque étape de votre projet à distance, où que vous soyez dans le monde.',
+                'solutions.1.feature1': 'Visites virtuelles 3D',
+                'solutions.1.feature2': 'Rapports photographiques',
+                'solutions.1.feature3': 'Suivi des étapes clés',
+                'solutions.1.feature4': 'Idéal pour diaspora',
+                
+                'solutions.2.title': 'Pour les promoteurs',
+                'solutions.2.subtitle': 'Vendez, louez, séduisez… avant même la première visite',
+                'solutions.2.description': 'Offrez à vos acheteurs une expérience immersive qui déclenche le coup de cœur à distance.',
+                'solutions.2.feature1': 'Visites précommercialisations',
+                'solutions.2.feature2': 'Suivi d\'avancement',
+                'solutions.2.feature3': 'Documentation visuelle',
+                'solutions.2.feature4': 'Pour promoteurs',
+                
+                'solutions.3.title': 'Pour les hôtels / sites touristiques',
+                'solutions.3.subtitle': 'Une immersion authentique pour révéler le potentiel de vos espaces',
+                'solutions.3.description': 'Offrez à vos clients une expérience immersive qui éveille leurs émotions et crée un lien fort.',
+                'solutions.3.feature1': 'Visites haute qualité',
+                'solutions.3.feature2': 'Intégration web',
+                'solutions.3.feature3': 'Vues drone',
+                'solutions.3.feature4': 'Démonstration visuelle',
+                
+                // Features
+                'features.title': 'Pourquoi choisir InView ?',
+                'features.subtitle': 'Découvrez les avantages de notre technologie de visite virtuelle immersive',
+                'features.1.title': 'Immersion Totale',
+                'features.1.description': 'Vivez une expérience 3D immersive à 360° qui transporte vos clients directement dans l\'espace.',
+                'features.2.title': 'Gain de Temps',
+                'features.2.description': 'Réduisez les déplacements inutiles et prenez des décisions plus rapidement.',
+                'features.3.title': 'Conversion Augmentée',
+                'features.3.description': 'Augmentez vos taux de conversion grâce à des présentations immersives.',
+                
+                // Demo
+                'demo.title': 'Démonstration visuelle',
+                'demo.subtitle': 'Découvrez la puissance de notre technologie à travers ces exemples concrets.',
+                'demo.1.title': 'Construction time-lapse',
+                'demo.1.description': 'Visualisez l\'évolution de votre chantier avec des séquences accélérées.',
+                'demo.2.title': 'Visites virtuelles immersives',
+                'demo.2.description': 'Explorez chaque recoin d\'un bâtiment comme si vous y étiez.',
+                'demo.3.title': 'Vues drone panoramiques',
+                'demo.3.description': 'Découvrez vos espaces sous tous les angles avec des prises de vue aériennes.',
+                
+                // Testimonials
+                'testimonials.title': 'Ils nous font confiance',
+                'testimonials.subtitle': 'Découvrez ce que nos clients disent de notre service.',
+                'testimonials.1.content': 'Grâce à InView, j\'ai pu suivre l\'avancement de ma maison depuis l\'étranger. Une révolution pour la diaspora !',
+                'testimonials.1.name': 'Amadou Mbaye',
+                'testimonials.1.role': 'Particulier (Diaspora)',
+                'testimonials.2.content': 'Les visites virtuelles ont augmenté nos ventes de 40%. Nos clients prennent des décisions plus rapidement.',
+                'testimonials.2.name': 'Sophie Diallo',
+                'testimonials.2.role': 'Promoteur Immobilier',
+                'testimonials.3.content': 'Nos réservations ont augmenté grâce aux visites virtuelles. Les clients savent exactement ce qu\'ils réservent.',
+                'testimonials.3.name': 'Karim Ndiaye',
+                'testimonials.3.role': 'Gérant d\'Hôtel',
+                
+                // Process
+                'process.title': 'Comment ça marche ?',
+                'process.subtitle': 'Un processus simple et efficace pour digitaliser votre bien immobilier',
+                'process.1.title': 'Capture d\'Images',
+                'process.1.description': 'Captation visuelle haute précision avec équipements professionnels.',
+                'process.2.title': 'Traitement des Données',
+                'process.2.description': 'Post-production des visuels, optimisation technique.',
+                'process.3.title': 'Conception Interactive',
+                'process.3.description': 'Design interactif personnalisé avec interface intuitive.',
+                'process.4.title': 'Déploiement',
+                'process.4.description': 'Diffusion multi-supports, mise en ligne multiplateforme.',
+                'process.cta': 'Réserver une démonstration',
+                
+                // Contact
+                'contact.title': 'Prêt à transformer votre bien immobilier ?',
+                'contact.subtitle': 'Réservez dès maintenant et découvrez comment InView peut vous aider dans votre projet.',
+                'contact.info.title': 'Contactez-nous',
+                'contact.info.email': 'Email',
+                'contact.info.phone': 'Téléphone',
+                'contact.info.location': 'Localisation',
+                'contact.info.address': 'Dakar, Sénégal',
+                'contact.info.hours': 'Heures d\'ouverture',
+                'contact.info.hours_detail': 'Lun - Ven: 9h - 18h',
+                'contact.form.title': 'Demande d\'information',
+                'contact.form.name': 'Nom complet *',
+                'contact.form.email': 'Adresse email *',
+                'contact.form.phone': 'Téléphone',
+                'contact.form.service': 'Service intéressé *',
+                'contact.form.service_select': 'Sélectionnez un service',
+                'contact.form.service1': 'Particulier / Diaspora',
+                'contact.form.service2': 'Promoteur immobilier',
+                'contact.form.service3': 'Hôtel / Site touristique',
+                'contact.form.service4': 'Autre',
+                'contact.form.message': 'Message',
+                'contact.form.privacy': 'J\'accepte la politique de confidentialité *',
+                'contact.form.submit': 'Envoyer la demande',
+                
+                // Footer
+                'footer.description': 'Vos espaces, vos projets, votre vision immédiatement accessibles à distance comme si vous y étiez.',
+                'footer.links.title': 'Liens rapides',
+                'footer.solutions.title': 'Nos Solutions',
+                'footer.legal.title': 'Légal',
+                'footer.legal.privacy': 'Politique de confidentialité',
+                'footer.legal.terms': 'Conditions générales',
+                'footer.legal.cookies': 'Politique des cookies',
+                'footer.legal.legal': 'Mentions légales',
+                'footer.copyright': 'Tous droits réservés.',
+                
+                // Cookie
+                'cookie.message': 'Nous utilisons des cookies pour améliorer votre expérience. En continuant, vous acceptez notre utilisation des cookies.',
+                'cookie.accept': 'Accepter',
+                'cookie.decline': 'Refuser',
+                'cookie.learn': 'En savoir plus',
+                
+                // Notifications
+                'notification.success': 'Message envoyé avec succès !',
+                'notification.error': 'Erreur lors de l\'envoi',
+                'notification.validation': 'Veuillez remplir tous les champs requis',
+                'notification.email_invalid': 'Veuillez entrer un email valide',
+                'notification.privacy': 'Veuillez accepter la politique de confidentialité'
+            },
+            
+            en: {
+                // Navigation
+                'nav.home': 'Home',
+                'nav.solutions': 'Solutions',
+                'nav.features': 'Features',
+                'nav.demo': 'Demo',
+                'nav.testimonials': 'Testimonials',
+                'nav.process': 'Process',
+                'nav.contact': 'Contact',
+                'nav.cta': 'Book Appointment',
+                'lang.fr': 'FR',
+                'lang.en': 'EN',
+                'lang.fr_full': 'French',
+                'lang.en_full': 'English',
+                
+                // Hero
+                'hero.title': 'Your spaces, your projects, your vision <span class="text-gradient">immediately accessible</span> remotely as if you were there',
+                'hero.subtitle': 'InView transforms your real estate into immersive 3D experiences through our custom virtual tours. Monitor your construction sites, sell your projects, or enhance your tourist sites like never before.',
+                'hero.cta1': 'Discover our solutions',
+                'hero.cta2': 'View demo',
+                
+                // Solutions
+                'solutions.title': 'Solutions tailored to your needs',
+                'solutions.subtitle': 'Our solution adapts to the specific needs of each profile, offering customized features.',
+                
+                'solutions.1.title': 'For individuals (diaspora)',
+                'solutions.1.subtitle': 'Monitor your construction site as if you were there',
+                'solutions.1.description': 'With our Custom Virtual Tour, experience every stage of your project remotely, wherever you are in the world.',
+                'solutions.1.feature1': '3D virtual tours',
+                'solutions.1.feature2': 'Photographic reports',
+                'solutions.1.feature3': 'Key stages tracking',
+                'solutions.1.feature4': 'Ideal for diaspora',
+                
+                'solutions.2.title': 'For real estate developers',
+                'solutions.2.subtitle': 'Sell, rent, impress… even before the first visit',
+                'solutions.2.description': 'Offer your buyers an immersive experience that triggers love at first sight from a distance.',
+                'solutions.2.feature1': 'Pre-sales virtual tours',
+                'solutions.2.feature2': 'Progress tracking',
+                'solutions.2.feature3': 'Visual documentation',
+                'solutions.2.feature4': 'For developers',
+                
+                'solutions.3.title': 'For hotels / tourist sites',
+                'solutions.3.subtitle': 'Authentic immersion to reveal the potential of your spaces',
+                'solutions.3.description': 'Offer your clients an immersive experience that awakens their emotions and creates a strong bond.',
+                'solutions.3.feature1': 'High-quality tours',
+                'solutions.3.feature2': 'Web integration',
+                'solutions.3.feature3': 'Drone views',
+                'solutions.3.feature4': 'Visual demonstration',
+                
+                // Features
+                'features.title': 'Why choose InView?',
+                'features.subtitle': 'Discover the benefits of our immersive virtual tour technology',
+                'features.1.title': 'Total Immersion',
+                'features.1.description': 'Experience a 360° 3D immersive experience that transports your clients directly into the space.',
+                'features.2.title': 'Time Savings',
+                'features.2.description': 'Reduce unnecessary travel and make decisions faster.',
+                'features.3.title': 'Increased Conversion',
+                'features.3.description': 'Increase your conversion rates through immersive presentations.',
+                
+                // Demo
+                'demo.title': 'Visual demonstration',
+                'demo.subtitle': 'Discover the power of our technology through these concrete examples.',
+                'demo.1.title': 'Construction time-lapse',
+                'demo.1.description': 'Visualize the evolution of your construction site with accelerated sequences.',
+                'demo.2.title': 'Immersive virtual tours',
+                'demo.2.description': 'Explore every corner of a building as if you were there.',
+                'demo.3.title': 'Panoramic drone views',
+                'demo.3.description': 'Discover your spaces from all angles with aerial shots.',
+                
+                // Testimonials
+                'testimonials.title': 'They trust us',
+                'testimonials.subtitle': 'Discover what our clients say about our service.',
+                'testimonials.1.content': 'Thanks to InView, I was able to monitor the progress of my house from abroad. A revolution for the diaspora!',
+                'testimonials.1.name': 'Amadou Mbaye',
+                'testimonials.1.role': 'Individual (Diaspora)',
+                'testimonials.2.content': 'Virtual tours increased our sales by 40%. Our clients make decisions faster.',
+                'testimonials.2.name': 'Sophie Diallo',
+                'testimonials.2.role': 'Real Estate Developer',
+                'testimonials.3.content': 'Our bookings increased thanks to virtual tours. Clients know exactly what they\'re booking.',
+                'testimonials.3.name': 'Karim Ndiaye',
+                'testimonials.3.role': 'Hotel Manager',
+                
+                // Process
+                'process.title': 'How does it work?',
+                'process.subtitle': 'A simple and effective process to digitize your real estate',
+                'process.1.title': 'Image Capture',
+                'process.1.description': 'High-precision visual capture with professional equipment.',
+                'process.2.title': 'Data Processing',
+                'process.2.description': 'Visual post-production, technical optimization.',
+                'process.3.title': 'Interactive Design',
+                'process.3.description': 'Custom interactive design with intuitive interface.',
+                'process.4.title': 'Deployment',
+                'process.4.description': 'Multi-platform distribution and deployment.',
+                'process.cta': 'Book a demonstration',
+                
+                // Contact
+                'contact.title': 'Ready to transform your real estate?',
+                'contact.subtitle': 'Book now and discover how InView can help with your project.',
+                'contact.info.title': 'Contact us',
+                'contact.info.email': 'Email',
+                'contact.info.phone': 'Phone',
+                'contact.info.location': 'Location',
+                'contact.info.address': 'Dakar, Senegal',
+                'contact.info.hours': 'Business hours',
+                'contact.info.hours_detail': 'Mon - Fri: 9am - 6pm',
+                'contact.form.title': 'Information request',
+                'contact.form.name': 'Full name *',
+                'contact.form.email': 'Email address *',
+                'contact.form.phone': 'Phone',
+                'contact.form.service': 'Service interested in *',
+                'contact.form.service_select': 'Select a service',
+                'contact.form.service1': 'Individual / Diaspora',
+                'contact.form.service2': 'Real Estate Developer',
+                'contact.form.service3': 'Hotel / Tourist Site',
+                'contact.form.service4': 'Other',
+                'contact.form.message': 'Message',
+                'contact.form.privacy': 'I accept the privacy policy *',
+                'contact.form.submit': 'Send request',
+                
+                // Footer
+                'footer.description': 'Your spaces, your projects, your vision immediately accessible remotely as if you were there.',
+                'footer.links.title': 'Quick links',
+                'footer.solutions.title': 'Our Solutions',
+                'footer.legal.title': 'Legal',
+                'footer.legal.privacy': 'Privacy Policy',
+                'footer.legal.terms': 'Terms & Conditions',
+                'footer.legal.cookies': 'Cookie Policy',
+                'footer.legal.legal': 'Legal Notice',
+                'footer.copyright': 'All rights reserved.',
+                
+                // Cookie
+                'cookie.message': 'We use cookies to improve your experience. By continuing, you accept our use of cookies.',
+                'cookie.accept': 'Accept',
+                'cookie.decline': 'Decline',
+                'cookie.learn': 'Learn more',
+                
+                // Notifications
+                'notification.success': 'Message sent successfully!',
+                'notification.error': 'Error sending message',
+                'notification.validation': 'Please fill all required fields',
+                'notification.email_invalid': 'Please enter a valid email',
+                'notification.privacy': 'Please accept the privacy policy'
+            }
+        };
+
+        // ===== CORE FUNCTIONS =====
+        class InViewApp {
+            constructor() {
+                this.currentLanguage = localStorage.getItem(CONFIG.languageKey) || CONFIG.defaultLanguage;
+                this.currentTheme = localStorage.getItem(CONFIG.themeKey) || 'light';
+                this.init();
+            }
+
+            init() {
+                this.setupTheme();
+                this.setupLanguage();
+                this.setupLoading();
+                this.setupNavigation();
+                this.setupScroll();
+                this.setupAnimations();
+                this.setupForms();
+                this.setupCookies();
+                this.setupAccessibility();
+                this.setupAnalytics();
+                this.setupEventListeners();
+                
+                // Update current year
+                document.getElementById('currentYear').textContent = new Date().getFullYear();
+            }
+
+            // ===== THEME MANAGEMENT =====
+            setupTheme() {
+                document.documentElement.setAttribute('data-theme', this.currentTheme);
+                
+                // Mettre à jour le logo avec le thème initial
+                this.updateLogo(this.currentTheme);
+                
+                const themeToggle = document.getElementById('themeToggle');
+                if (themeToggle) {
+                    themeToggle.addEventListener('click', () => {
+                        this.currentTheme = this.currentTheme === 'light' ? 'dark' : 'light';
+                        document.documentElement.setAttribute('data-theme', this.currentTheme);
+                        localStorage.setItem(CONFIG.themeKey, this.currentTheme);
+                        
+                        // Mettre à jour le logo après changement de thème
+                        this.updateLogo(this.currentTheme);
+                    });
+                }
+            }
+
+            // ===== LOGO THEME MANAGEMENT =====
+            updateLogo(theme) {
+                const logoImg = document.getElementById('theme-logo');
+                if (logoImg) {
+                    if (theme === 'dark') {
+                        // Thème sombre (fond noir) -> utilise le logo BLANC
+                        logoImg.src = 'Logo Inview blanc.png';
+                    } else {
+                        // Thème clair (fond blanc) -> utilise le logo NOIR
+                        logoImg.src = 'Logo Inview noir.png';
+                    }
+                }
+            }
+
+            // ===== LANGUAGE MANAGEMENT =====
+            setupLanguage() {
+                this.translatePage(this.currentLanguage);
+                
+                const languageToggle = document.getElementById('languageToggle');
+                const languageDropdown = document.getElementById('languageDropdown');
+                const languageOptions = document.querySelectorAll('.language-option');
+                
+                if (languageToggle) {
+                    languageToggle.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        languageDropdown.classList.toggle('active');
+                        const isExpanded = languageDropdown.classList.contains('active');
+                        languageToggle.setAttribute('aria-expanded', isExpanded);
+                    });
+                    
+                    // Close dropdown when clicking outside
+                    document.addEventListener('click', (e) => {
+                        if (!languageToggle.contains(e.target) && !languageDropdown.contains(e.target)) {
+                            languageDropdown.classList.remove('active');
+                            languageToggle.setAttribute('aria-expanded', 'false');
+                        }
+                    });
+                }
+                
+                languageOptions.forEach(option => {
+                    option.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const lang = option.dataset.lang;
+                        this.changeLanguage(lang);
+                        languageDropdown.classList.remove('active');
+                        languageToggle.setAttribute('aria-expanded', 'false');
+                        
+                        // Update active class
+                        languageOptions.forEach(opt => opt.classList.remove('active'));
+                        option.classList.add('active');
+                    });
+                });
+            }
+
+            changeLanguage(lang) {
+                this.currentLanguage = lang;
+                localStorage.setItem(CONFIG.languageKey, lang);
+                this.translatePage(lang);
+                
+                // Update button text
+                const langToggle = document.querySelector('#languageToggle span');
+                if (langToggle) {
+                    langToggle.textContent = lang.toUpperCase();
+                }
+                
+                // Show notification
+                this.showNotification(
+                    lang === 'fr' ? 'Langue changée en Français' : 'Language changed to English',
+                    'success'
+                );
+            }
+
+            translatePage(lang) {
+                const elements = document.querySelectorAll('[data-i18n]');
+                
+                elements.forEach(element => {
+                    const key = element.getAttribute('data-i18n');
+                    if (TRANSLATIONS[lang] && TRANSLATIONS[lang][key]) {
+                        const translation = TRANSLATIONS[lang][key];
+                        
+                        if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                            element.setAttribute('placeholder', translation);
+                        } else if (element.tagName === 'OPTION') {
+                            element.textContent = translation;
+                        } else {
+                            element.innerHTML = translation;
+                        }
+                    }
+                });
+            }
+
+            // ===== LOADING SCREEN =====
+            setupLoading() {
+                const loadingScreen = document.getElementById('loading');
+                
+                // Simulate loading time
+                setTimeout(() => {
+                    loadingScreen.classList.add('hidden');
+                    
+                    setTimeout(() => {
+                        loadingScreen.style.display = 'none';
+                    }, 500);
+                }, 1000);
+            }
+
+            // ===== NAVIGATION =====
+            setupNavigation() {
+                const navbar = document.getElementById('navbar');
+                const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+                const navLinks = document.getElementById('navLinks');
+                
+                // Navbar scroll effect
+                window.addEventListener('scroll', () => {
+                    if (window.scrollY > 50) {
+                        navbar.classList.add('scrolled');
+                    } else {
+                        navbar.classList.remove('scrolled');
+                    }
+                });
+                
+                // Mobile menu toggle
+                if (mobileMenuBtn && navLinks) {
+                    mobileMenuBtn.addEventListener('click', () => {
+                        const isExpanded = navLinks.classList.toggle('active');
+                        mobileMenuBtn.setAttribute('aria-expanded', isExpanded);
+                        mobileMenuBtn.innerHTML = isExpanded 
+                            ? '<i class="fas fa-times"></i>' 
+                            : '<i class="fas fa-bars"></i>';
+                    });
+                    
+                    // Close mobile menu when clicking a link
+                    navLinks.querySelectorAll('a').forEach(link => {
+                        link.addEventListener('click', () => {
+                            navLinks.classList.remove('active');
+                            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                            mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                        });
+                    });
+                }
+                
+                // Active nav link on scroll
+                this.setupActiveNavigation();
+            }
+
+            setupActiveNavigation() {
+                const sections = document.querySelectorAll('section[id]');
+                const navLinks = document.querySelectorAll('.nav-link');
+                const navbarHeight = document.getElementById('navbar').offsetHeight;
+                
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const currentSectionId = entry.target.getAttribute('id');
+                            navLinks.forEach(link => {
+                                link.classList.remove('active');
+                                if (link.getAttribute('href') === `#${currentSectionId}`) {
+                                    link.classList.add('active');
+                                }
+                            });
+                        }
+                    });
+                }, {
+                    rootMargin: `-${navbarHeight}px 0px -50% 0px`,
+                    threshold: 0
+                });
+                
+                sections.forEach(section => {
+                    observer.observe(section);
+                });
+            }
+
+            // ===== SCROLL ANIMATIONS =====
+            setupScroll() {
+                // Scroll progress bar
+                const scrollProgress = document.getElementById('scrollProgress');
+                window.addEventListener('scroll', () => {
+                    const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                    const scrolled = (winScroll / height) * 100;
+                    scrollProgress.style.width = scrolled + '%';
+                });
+                
+                // Back to top button
+                const backToTop = document.getElementById('backToTop');
+                window.addEventListener('scroll', () => {
+                    if (window.scrollY > 500) {
+                        backToTop.classList.add('visible');
+                    } else {
+                        backToTop.classList.remove('visible');
+                    }
+                });
+                
+                backToTop.addEventListener('click', () => {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+                
+                // Smooth scroll for anchor links
+                document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                    anchor.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        
+                        const targetId = this.getAttribute('href');
+                        if (targetId === '#') return;
+                        
+                        const targetElement = document.querySelector(targetId);
+                        if (targetElement) {
+                            window.scrollTo({
+                                top: targetElement.offsetTop - 100,
+                                behavior: 'smooth'
+                            });
+                        }
+                    });
+                });
+            }
+
+            // ===== ANIMATIONS =====
+            setupAnimations() {
+                const animatedElements = document.querySelectorAll('.animate');
+                
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -100px 0px'
+                });
+                
+                animatedElements.forEach(element => {
+                    observer.observe(element);
+                });
+                
+                // Parallax effect for hero
+                window.addEventListener('scroll', () => {
+                    const scrolled = window.pageYOffset;
+                    const hero = document.querySelector('.hero');
+                    if (hero) {
+                        hero.style.transform = `translateY(${scrolled * 0.05}px)`;
+                    }
+                });
+            }
+
+            // ===== FORM HANDLING =====
+            setupForms() {
+                const contactForm = document.getElementById('contactForm');
+                if (!contactForm) return;
+                
+                contactForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    
+                    if (!this.validateForm(contactForm)) {
+                        this.showNotification(
+                            this.currentLanguage === 'fr' 
+                                ? 'Veuillez remplir tous les champs requis' 
+                                : 'Please fill all required fields',
+                            'error'
+                        );
+                        return;
+                    }
+                    
+                    const formData = {
+                        name: document.getElementById('name').value,
+                        email: document.getElementById('email').value,
+                        phone: document.getElementById('phone').value,
+                        service: document.getElementById('service').value,
+                        message: document.getElementById('message').value,
+                        language: this.currentLanguage
+                    };
+                    
+                    // Show loading state
+                    const submitBtn = contactForm.querySelector('button[type="submit"]');
+                    const originalText = submitBtn.innerHTML;
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Envoi en cours...';
+                    submitBtn.disabled = true;
+                    
+                    try {
+                        // In production, you would send this to your API
+                        // const response = await fetch(CONFIG.apiEndpoint, {
+                        //     method: 'POST',
+                        //     headers: { 'Content-Type': 'application/json' },
+                        //     body: JSON.stringify(formData)
+                        // });
+                        
+                        // Simulate API call
+                        await new Promise(resolve => setTimeout(resolve, 1500));
+                        
+                        // Show success message
+                        this.showNotification(
+                            this.currentLanguage === 'fr'
+                                ? 'Message envoyé avec succès !'
+                                : 'Message sent successfully!',
+                            'success'
+                        );
+                        
+                        // Reset form
+                        contactForm.reset();
+                        
+                        // Track conversion
+                        this.trackEvent('form_submission', {
+                            category: 'contact',
+                            label: formData.service,
+                            value: 1
+                        });
+                        
+                    } catch (error) {
+                        this.showNotification(
+                            this.currentLanguage === 'fr'
+                                ? 'Erreur lors de l\'envoi'
+                                : 'Error sending message',
+                            'error'
+                        );
+                    } finally {
+                        // Restore button state
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+                    }
+                });
+                
+                // Form validation
+                this.setupFormValidation();
+            }
+
+            setupFormValidation() {
+                const form = document.getElementById('contactForm');
+                const inputs = form.querySelectorAll('input, select, textarea');
+                
+                inputs.forEach(input => {
+                    input.addEventListener('blur', () => this.validateField(input));
+                    input.addEventListener('input', () => this.clearError(input));
+                });
+            }
+
+            validateField(field) {
+                const value = field.value.trim();
+                const errorElement = field.parentElement.querySelector('.error-message');
+                
+                // Clear previous error
+                this.clearError(field);
+                
+                // Required validation
+                if (field.required && !value) {
+                    this.showError(field, this.currentLanguage === 'fr' 
+                        ? 'Ce champ est requis' 
+                        : 'This field is required');
+                    return false;
+                }
+                
+                // Email validation
+                if (field.type === 'email' && value) {
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(value)) {
+                        this.showError(field, this.currentLanguage === 'fr'
+                            ? 'Veuillez entrer un email valide'
+                            : 'Please enter a valid email');
+                        return false;
+                    }
+                }
+                
+                // Phone validation (optional)
+                if (field.id === 'phone' && value) {
+                    const phoneRegex = /^[\+]?[0-9\s\-\(\)]{10,}$/;
+                    if (!phoneRegex.test(value)) {
+                        this.showError(field, this.currentLanguage === 'fr'
+                            ? 'Veuillez entrer un numéro valide'
+                            : 'Please enter a valid phone number');
+                        return false;
+                    }
+                }
+                
+                return true;
+            }
+
+            showError(field, message) {
+                field.classList.add('error');
+                let errorElement = field.parentElement.querySelector('.error-message');
+                
+                if (!errorElement) {
+                    errorElement = document.createElement('div');
+                    errorElement.className = 'error-message';
+                    errorElement.style.color = '#ef4444';
+                    errorElement.style.fontSize = '0.875rem';
+                    errorElement.style.marginTop = '0.25rem';
+                    field.parentElement.appendChild(errorElement);
+                }
+                
+                errorElement.textContent = message;
+            }
+
+            clearError(field) {
+                field.classList.remove('error');
+                const errorElement = field.parentElement.querySelector('.error-message');
+                if (errorElement) {
+                    errorElement.textContent = '';
+                }
+            }
+
+            validateForm(form) {
+                let isValid = true;
+                const requiredFields = form.querySelectorAll('[required]');
+                
+                requiredFields.forEach(field => {
+                    if (!this.validateField(field)) {
+                        isValid = false;
+                    }
+                });
+                
+                return isValid;
+            }
+
+            // ===== COOKIE CONSENT =====
+            setupCookies() {
+                const cookieConsent = document.getElementById('cookieConsent');
+                const acceptCookies = document.getElementById('acceptCookies');
+                const declineCookies = document.getElementById('declineCookies');
+                
+                if (!localStorage.getItem(CONFIG.cookieConsentKey)) {
+                    setTimeout(() => {
+                        cookieConsent.classList.add('show');
+                    }, 2000);
+                }
+                
+                if (acceptCookies) {
+                    acceptCookies.addEventListener('click', () => {
+                        localStorage.setItem(CONFIG.cookieConsentKey, 'accepted');
+                        cookieConsent.classList.remove('show');
+                        this.trackEvent('cookies_accepted', {
+                            category: 'privacy',
+                            label: 'accepted'
+                        });
+                    });
+                }
+                
+                if (declineCookies) {
+                    declineCookies.addEventListener('click', () => {
+                        localStorage.setItem(CONFIG.cookieConsentKey, 'declined');
+                        cookieConsent.classList.remove('show');
+                        this.trackEvent('cookies_declined', {
+                            category: 'privacy',
+                            label: 'declined'
+                        });
+                    });
+                }
+            }
+
+            // ===== ACCESSIBILITY =====
+            setupAccessibility() {
+                // Focus trap for mobile menu
+                const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+                const navLinks = document.getElementById('navLinks');
+                
+                if (mobileMenuBtn && navLinks) {
+                    mobileMenuBtn.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            mobileMenuBtn.click();
+                        }
+                    });
+                    
+                    // Trap focus in mobile menu when open
+                    document.addEventListener('keydown', (e) => {
+                        if (e.key === 'Escape' && navLinks.classList.contains('active')) {
+                            mobileMenuBtn.click();
+                            mobileMenuBtn.focus();
+                        }
+                    });
+                }
+            }
+
+            // ===== ANALYTICS =====
+            setupAnalytics() {
+                // Track page views
+                this.trackEvent('page_view', {
+                    category: 'engagement',
+                    label: window.location.pathname
+                });
+                
+                // Track CTA clicks
+                document.querySelectorAll('.btn, .nav-cta').forEach(button => {
+                    button.addEventListener('click', () => {
+                        this.trackEvent('cta_click', {
+                            category: 'engagement',
+                            label: button.textContent.trim(),
+                            value: 1
+                        });
+                    });
+                });
+            }
+
+            trackEvent(eventName, params = {}) {
+                // In production, implement your analytics tracking here
+                // Example: gtag('event', eventName, params);
+                console.log('Event tracked:', eventName, params);
+            }
+
+            // ===== NOTIFICATIONS =====
+            showNotification(message, type = 'success') {
+                const notification = document.getElementById('notification');
+                notification.textContent = message;
+                notification.className = `notification ${type}`;
+                notification.classList.add('show');
+                
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 3000);
+            }
+
+            // ===== EVENT LISTENERS =====
+            setupEventListeners() {
+                // Prevent form resubmission on page refresh
+                if (window.history.replaceState) {
+                    window.history.replaceState(null, null, window.location.href);
+                }
+                
+                // Handle window resize
+                let resizeTimeout;
+                window.addEventListener('resize', () => {
+                    clearTimeout(resizeTimeout);
+                    resizeTimeout = setTimeout(() => {
+                        // Handle responsive adjustments
+                    }, 250);
+                });
+            }
+        }
+
+        // ===== INITIALIZE APPLICATION =====
+        document.addEventListener('DOMContentLoaded', () => {
+            const app = new InViewApp();
+            
+            // Make app globally available for debugging
+            window.InViewApp = app;
+            
+            // Log initialization
+            console.log('InView Premium initialized successfully');
+        });
+    </script>
+</body>
+</html>
